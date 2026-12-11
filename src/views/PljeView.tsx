@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { PljeInteractiveChecklist } from '../components/PljeInteractiveChecklist';
-import alcaldiaImage from '../assets/images/alcaldia_plje_territorio_1787178788126.jpg';
+
+const ALCALDIA_IMAGE = 'images/secciones/alcaldia_plje_territorio_1787178788126.jpg';
 import {
   Building2,
   Calendar,
@@ -91,7 +92,7 @@ export const PljeView: React.FC = () => {
 
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <img
-            src={alcaldiaImage}
+            src={ALCALDIA_IMAGE}
             alt="Mesa técnica municipal de planificación territorial de justicia en equidad"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"

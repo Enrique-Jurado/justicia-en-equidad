@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import conciliadoresImage from '../assets/images/conciliadores_san_javier_clean_1787610547699.jpg';
+
+const CONCILIADORES_IMAGE = 'images/secciones/conciliadores_san_javier_clean_1787610547699.jpg';
 import {
   Scale,
   Users,
@@ -46,7 +47,7 @@ export const ConciliadoresView: React.FC = () => {
 
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <img
-            src={conciliadoresImage}
+            src={CONCILIADORES_IMAGE}
             alt="Red Comunitaria de Conciliadores en Equidad en Colombia"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"

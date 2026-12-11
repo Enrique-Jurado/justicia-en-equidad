@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { FAQS_DATA } from '../data/faqs';
-import heroImage from '../assets/images/multimedia_video_poster_1787180280602.jpg';
+
+const FAQ_HERO_IMAGE = 'images/secciones/multimedia_video_poster_1787180280602.jpg';
 import {
   HelpCircle,
   Search,
@@ -95,7 +96,7 @@ export const FaqView: React.FC = () => {
 
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <img
-            src={heroImage}
+            src={FAQ_HERO_IMAGE}
             alt="Diálogo ciudadano y orientación comunitaria sobre conciliación en equidad"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"

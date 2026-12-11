@@ -1,6 +1,7 @@
 import React, { useState, useRef, useMemo } from 'react';
 import { GLOSSARY_TERMS } from '../data/glossary';
-import conciliadoresImage from '../assets/images/glosario_pasillo_interactivo_1787607887409.jpg';
+
+const GLOSARIO_IMAGE = 'images/secciones/glosario_pasillo_interactivo_1787607887409.jpg';
 import {
   Scale,
   Search,
@@ -148,7 +149,7 @@ export const GlosarioView: React.FC = () => {
 
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <img
-            src={conciliadoresImage}
+            src={GLOSARIO_IMAGE}
             alt="Líderes y comunidad en pedagogía de lenguaje claro"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"

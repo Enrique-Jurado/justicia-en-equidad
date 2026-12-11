@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { HelpCircle, CheckCircle, AlertTriangle, ArrowRight, RotateCcw, MapPin, PhoneCall, ShieldAlert, Sparkles, Building2 } from 'lucide-react';
+import { HelpCircle, CheckCircle, AlertTriangle, ArrowRight, RotateCcw, Map, MapPin, PhoneCall, ShieldAlert, Sparkles, Building2 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 export const CitizenConflictWizard: React.FC = () => {
@@ -244,18 +244,26 @@ export const CitizenConflictWizard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('ruta-ciudadana')}
-                  className="px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors"
+                  className="px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Iniciar Ruta Ciudadana paso a paso</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
+                  onClick={() => setActiveTab('mapa-territorial')}
+                  className="px-4 py-2.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 hover:bg-emerald-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Map className="w-4 h-4" />
+                  <span>Explorar Mapa Territorial</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => setActiveTab('pace')}
-                  className="px-4 py-2.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 hover:bg-emerald-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2.5 rounded-lg bg-white border border-emerald-200 text-emerald-800 hover:bg-emerald-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <MapPin className="w-4 h-4" />
-                  <span>Ubicar Punto de Atención (PACE)</span>
+                  <span>Directorio PACE</span>
                 </button>
               </div>
             </div>

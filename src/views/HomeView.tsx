@@ -1,9 +1,11 @@
 import React from 'react';
 import { useTheme } from '../context/ThemeContext';
-import heroImage from '../assets/images/rural_dialogo_willys_1787607843680.jpg';
-import paceImage from '../assets/images/pace_casa_justicia_clean_1787610561858.jpg';
-import conciliadoresImage from '../assets/images/conciliadores_san_javier_clean_1787610547699.jpg';
-import alcaldiaImage from '../assets/images/alcaldia_plje_territorio_1787178788126.jpg';
+import { FAQS_DATA } from '../data/faqs';
+
+const HERO_IMAGE = 'images/secciones/rural_dialogo_willys_1787607843680.jpg';
+const PACE_IMAGE = 'images/secciones/pace_casa_justicia_clean_1787610561858.jpg';
+const CONCILIADORES_IMAGE = 'images/secciones/conciliadores_san_javier_clean_1787610547699.jpg';
+const ALCALDIA_IMAGE = 'images/secciones/alcaldia_plje_territorio_1787178788126.jpg';
 import {
   Scale,
   Users,
@@ -112,7 +114,7 @@ export const HomeView: React.FC = () => {
               {/* Official Photo Banner Card */}
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/20 group">
                 <img
-                  src={heroImage}
+                  src={HERO_IMAGE}
                   alt="Audiencia comunitaria de conciliación en equidad en Colombia"
                   referrerPolicy="no-referrer"
                   className="w-full h-48 sm:h-56 object-cover transform group-hover:scale-105 transition-transform duration-500"
@@ -308,7 +310,7 @@ export const HomeView: React.FC = () => {
             >
               <div className="relative h-44 overflow-hidden">
                 <img
-                  src={paceImage}
+                  src={PACE_IMAGE}
                   alt="Punto de Atención PACE en Casa de Justicia"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -342,7 +344,7 @@ export const HomeView: React.FC = () => {
             >
               <div className="relative h-44 overflow-hidden">
                 <img
-                  src={conciliadoresImage}
+                  src={CONCILIADORES_IMAGE}
                   alt="Conciliadores Comunitarios en Equidad"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -376,7 +378,7 @@ export const HomeView: React.FC = () => {
             >
               <div className="relative h-44 overflow-hidden">
                 <img
-                  src={alcaldiaImage}
+                  src={ALCALDIA_IMAGE}
                   alt="Planificación municipal del Programa Local de Justicia en Equidad"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -674,7 +676,7 @@ export const HomeView: React.FC = () => {
             onClick={() => setActiveTab('faq')}
             className="text-xs sm:text-sm font-bold text-blue-800 hover:text-blue-950 hover:underline flex items-center gap-1"
           >
-            <span>Ver banco integral de 38 preguntas</span>
+            <span>Ver banco integral de {FAQS_DATA.length} preguntas</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

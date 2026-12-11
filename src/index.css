@@ -1,5 +1,141 @@
 @import "tailwindcss";
 
+/* Controles globales de accesibilidad (sin estilos inline, compatibles con CSP estricta) */
+html.a11y-font-large {
+  font-size: 112.5%;
+}
+
+html.a11y-font-xlarge {
+  font-size: 125%;
+}
+
+html.a11y-high-contrast,
+html.a11y-high-contrast body,
+html.a11y-high-contrast .app-shell {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast header,
+html.a11y-high-contrast nav,
+html.a11y-high-contrast main,
+html.a11y-high-contrast footer,
+html.a11y-high-contrast section,
+html.a11y-high-contrast article,
+html.a11y-high-contrast aside,
+html.a11y-high-contrast table,
+html.a11y-high-contrast thead,
+html.a11y-high-contrast tbody,
+html.a11y-high-contrast tr,
+html.a11y-high-contrast th,
+html.a11y-high-contrast td {
+  background-color: #0a0a0a !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #facc15 !important;
+}
+
+html.a11y-high-contrast [class*="bg-white"],
+html.a11y-high-contrast [class*="bg-slate-"],
+html.a11y-high-contrast [class*="bg-blue-"],
+html.a11y-high-contrast [class*="bg-amber-"],
+html.a11y-high-contrast [class*="bg-emerald-"],
+html.a11y-high-contrast [class*="bg-rose-"],
+html.a11y-high-contrast [class*="bg-indigo-"],
+html.a11y-high-contrast [class*="bg-teal-"],
+html.a11y-high-contrast [class*="bg-[#"],
+html.a11y-high-contrast [class*="bg-gradient-"]:not([class*="inset-0"]) {
+  background-color: #0a0a0a !important;
+  background-image: none !important;
+  border-color: #facc15 !important;
+}
+
+html.a11y-high-contrast [class*="text-slate-"],
+html.a11y-high-contrast [class*="text-gray-"],
+html.a11y-high-contrast [class*="text-blue-"],
+html.a11y-high-contrast [class*="text-emerald-"],
+html.a11y-high-contrast [class*="text-amber-"],
+html.a11y-high-contrast [class*="text-rose-"],
+html.a11y-high-contrast [class*="text-indigo-"],
+html.a11y-high-contrast [class*="text-[#"] {
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast img[src*="logo-minjusticia"] {
+  background-color: #ffffff !important;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+html.a11y-high-contrast a {
+  color: #fde047 !important;
+  text-decoration: underline;
+}
+
+html.a11y-high-contrast button {
+  background-color: #111111 !important;
+  color: #fde047 !important;
+  border: 1px solid #facc15 !important;
+}
+
+html.a11y-high-contrast button:hover,
+html.a11y-high-contrast button[aria-current="page"],
+html.a11y-high-contrast button[aria-pressed="true"] {
+  background-color: #facc15 !important;
+  color: #000000 !important;
+}
+
+html.a11y-high-contrast button:hover *,
+html.a11y-high-contrast button[aria-current="page"] *,
+html.a11y-high-contrast button[aria-pressed="true"] * {
+  color: #000000 !important;
+}
+
+html.a11y-high-contrast input,
+html.a11y-high-contrast select,
+html.a11y-high-contrast textarea {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #facc15 !important;
+}
+
+html.a11y-high-contrast input::placeholder,
+html.a11y-high-contrast textarea::placeholder {
+  color: #e2e8f0 !important;
+}
+
+html.a11y-high-contrast :focus-visible {
+  outline: 3px solid #fde047 !important;
+  outline-offset: 2px !important;
+}
+
+/* Barra de progreso accesible compatible con CSP estricta (sin estilos inline) */
+.plje-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 9999px;
+  background-color: #e2e8f0;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.plje-progress::-webkit-progress-bar {
+  background-color: #e2e8f0;
+  border-radius: 9999px;
+}
+
+.plje-progress::-webkit-progress-value {
+  background-color: #059669;
+  border-radius: 9999px;
+  transition: width 300ms ease;
+}
+
+.plje-progress::-moz-progress-bar {
+  background-color: #059669;
+  border-radius: 9999px;
+}
+
 @media print {
   /* Hide non-printable elements */
   header,

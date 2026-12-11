@@ -168,12 +168,12 @@ export const PljeInteractiveChecklist: React.FC = () => {
               {progressPercentage} %
             </span>
           </div>
-          <div className="w-24 sm:w-28 bg-slate-200 rounded-full h-3.5 overflow-hidden p-0.5">
-            <div
-              className="bg-emerald-600 h-full rounded-full transition-all duration-300 shadow-xs"
-              style={{ width: `${progressPercentage}%` }}
-            ></div>
-          </div>
+          <progress
+            value={progressPercentage}
+            max={100}
+            aria-label="Progreso territorial de implementación del PLJE"
+            className="plje-progress w-24 sm:w-28 h-3.5"
+          />
         </div>
       </div>
 

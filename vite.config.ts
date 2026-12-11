@@ -5,13 +5,23 @@ import path from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
+  const isSingleFile = process.env.VITE_SINGLEFILE === 'true';
+
   return {
     base: './',
-    plugins: [react(), tailwindcss(), viteSingleFile()],
-    build: {
-      assetsInlineLimit: 100000000,
-      cssCodeSplit: false,
-    },
+    plugins: [
+      react(),
+      tailwindcss(),
+      ...(isSingleFile ? [viteSingleFile()] : []),
+    ],
+    build: isSingleFile
+      ? {
+          assetsInlineLimit: 100000000,
+          cssCodeSplit: false,
+        }
+      : {
+          assetsInlineLimit: 0,
+        },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

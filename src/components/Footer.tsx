@@ -73,6 +73,14 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <button
+                    onClick={() => { setActiveTab('mapa-territorial'); scrollToTop(); }}
+                    className="hover:text-white hover:underline text-left cursor-pointer"
+                  >
+                    → Mapa Territorial
+                  </button>
+                </li>
+                <li>
+                  <button
                     onClick={() => { setActiveTab('pace'); scrollToTop(); }}
                     className="hover:text-white hover:underline text-left cursor-pointer"
                   >
@@ -247,14 +255,6 @@ export const Footer: React.FC = () => {
                   className="text-white hover:underline block break-all"
                 >
                   gestion.documental.adm@minjusticia.gov.co
-                </a>
-                <a
-                  href="https://www.minjusticia.gov.co/_layouts/15/FIXUPREDIRECT.ASPX?WebId=81cc8fc0-8d1e-4295-8f37-5d076116407c&TermSetId=bc8fde6e-ca78-428b-ace8-2501b5ff592c&TermId=5fb3b01d-b66a-49d3-9433-3ff776b1481b"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/90 hover:text-white hover:underline block"
-                >
-                  Informe Procesos Judiciales contra el MJD
                 </a>
               </div>
 

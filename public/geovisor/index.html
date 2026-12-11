@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b2948">
+  <meta name="description" content="Geovisor institucional de Presencia Territorial — Justicia en Equidad del Ministerio de Justicia y del Derecho de Colombia.">
+  <title>Presencia Territorial — Justicia en Equidad</title>
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./vendor/leaflet.markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="./css/styles.css?v=16">
+  <script src="./vendor/leaflet/leaflet.js" defer></script>
+  <script src="./vendor/leaflet.markercluster/leaflet.markercluster.js" defer></script>
+  <script src="./js/perfiles.js?v=11" defer></script>
+  <script src="./js/app.js?v=12" defer></script>
+</head>
+<body>
+  <div id="appStatus" class="appStatus" role="status" aria-live="polite">
+    <div id="statusCard" class="statusCard">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 id="statusTitle">Cargando Geovisor…</h2>
+      <p id="statusMsg">Obteniendo información territorial actualizada de justicia en equidad.</p>
+      <button id="retryLoad" type="button" class="retryBtn hidden">Reintentar</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <header class="head">
+      <button id="menu" type="button" class="btn mobile" aria-label="Abrir filtros">☰</button>
+      <img class="logo" src="./assets/logo-minjusticia.png" alt="Logo del Ministerio de Justicia y del Derecho">
+      <div class="title">
+        <small id="appSubtitle">Geovisor institucional</small>
+        <h1 id="appTitle">Presencia Territorial — Justicia en Equidad</h1>
+      </div>
+      <button id="reset" type="button" class="btn reset" title="Restablecer vista">Restablecer vista</button>
+      <button id="full" type="button" class="btn desktop" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+    </header>
+
+    <div class="work">
+      <aside id="side" class="side" aria-label="Filtros e indicadores territoriales">
+        <section class="sec">
+          <div class="scopeHeader">
+            <div>
+              <h2>Ámbito activo</h2>
+              <strong id="scopeSide">Colombia</strong>
+            </div>
+            <button id="closeSide" type="button" class="btn mobile closeSideBtn" aria-label="Cerrar filtros">×</button>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2>Indicadores</h2>
+          <div id="kpiGrid" class="kpis"></div>
+        </section>
+
+        <section class="sec">
+          <h2>Departamento</h2>
+          <select id="dep" class="field" aria-label="Filtrar por departamento">
+            <option value="">Todos los departamentos</option>
+          </select>
+          <button id="clearDep" type="button" class="field fieldBtn">Limpiar departamento</button>
+        </section>
+
+        <section class="sec">
+          <h2>Municipio</h2>
+          <div class="search">
+            <input id="find" class="field" placeholder="Municipio o DIVIPOLA" autocomplete="off" inputmode="search" aria-label="Buscar municipio" aria-controls="suggest">
+            <div id="suggest" class="suggest" role="listbox" aria-label="Sugerencias de municipios"></div>
+          </div>
+          <button id="clear" type="button" class="field fieldBtn">Limpiar municipio</button>
+        </section>
+
+        <section id="typeSection" class="sec">
+          <h2>Tipo de Presencia Territorial</h2>
+          <div id="typeChecks" class="checksList"></div>
+        </section>
+
+        <section class="sec">
+          <h2>Actualización</h2>
+          <small id="meta" class="metaInfo"></small>
+          <p class="note">Las ubicaciones presentan distintos niveles de precisión. Algunos marcadores corresponden a sedes confirmadas y otros a edificios, sectores o referencias municipales. Consulte la dirección y los datos de contacto antes de desplazarse.</p>
+        </section>
+      </aside>
+
+      <main class="mapwrap">
+        <div id="mobileOverlay" class="mobileOverlay" aria-hidden="true"></div>
+        <div id="scopeMap" class="scope">Colombia</div>
+
+        <div class="mapControls" aria-label="Controles del mapa">
+          <div class="mapControlsRow">
+            <div class="basemapSwitch" role="group" aria-label="Selector de mapa base">
+              <button id="baseLight" type="button" class="basemapBtn active" aria-pressed="true">Mapa claro</button>
+              <button id="baseSat" type="button" class="basemapBtn" aria-pressed="false">Satelital</button>
+            </div>
+            <button id="nearMeBtn" type="button" class="mapFloatBtn primary" title="Buscar las 5 sedes más cercanas a tu ubicación">
+              <span aria-hidden="true">◎</span>
+              <span>Cerca de mí</span>
+            </button>
+          </div>
+        </div>
+
+        <section id="nearbyPanel" class="nearbyPanel" aria-label="Sedes cercanas a tu ubicación">
+          <header class="nearbyHeader">
+            <div>
+              <h3>Más cercanas a tu ubicación</h3>
+              <small id="nearbySubtitle">Según los filtros activos</small>
+            </div>
+            <button id="closeNearby" type="button" class="nearbyClose" aria-label="Cerrar resultados cercanos">×</button>
+          </header>
+          <div id="nearbyBody" class="nearbyBody"></div>
+        </section>
+
+        <div id="map" role="region" aria-label="Mapa interactivo de presencia territorial"></div>
+
+        <button id="tableBtn" type="button" class="tableBtn">▤ Tabla</button>
+
+        <aside id="detail" class="detail" aria-label="Detalle territorial">
+          <header>
+            <button id="closeDetail" type="button" class="close" aria-label="Cerrar detalle">×</button>
+            <span id="detailEyebrow" class="detailEyebrow">Detalle territorial</span>
+            <h2 id="detailTitle"></h2>
+            <span id="detailDivipola" class="detailDivipola"></span>
+          </header>
+          <main id="detailBody"></main>
+        </aside>
+
+        <section id="tablePanel" class="table" aria-label="Tabla de resultados">
+          <div class="tools">
+            <strong>Resultados</strong>
+            <input id="tableSearch" class="field tableSearch" placeholder="Buscar en resultados" aria-label="Buscar en resultados">
+            <button id="excelExport" type="button" class="field tableToolBtn excelBtn" aria-label="Exportar resultados a Excel">Excel</button>
+            <button id="closeTable" type="button" class="field tableToolBtn" aria-label="Cerrar tabla">×</button>
+            <div id="tableNotice" class="tableNotice hidden" role="status" aria-live="polite"></div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Departamento</th>
+                  <th>Municipio</th>
+                  <th>DIVIPOLA</th>
+                  <th>Tipo</th>
+                  <th>Nombre</th>
+                  <th>Dirección</th>
+                  <th>Teléfono</th>
+                  <th>Correo</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div class="pages">
+            <span id="count"></span>
+            <button id="prev" type="button">Anterior</button>
+            <span id="page"></span>
+            <button id="next" type="button">Siguiente</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

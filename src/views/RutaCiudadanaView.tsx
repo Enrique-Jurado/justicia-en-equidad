@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { CitizenConflictWizard } from '../components/CitizenConflictWizard';
-import rutaImage from '../assets/images/ruta_ciudadana_audiencia_1787180269105.jpg';
+
+const RUTA_IMAGE = 'images/secciones/ruta_ciudadana_audiencia_1787180269105.jpg';
 import {
   Compass,
   CheckCircle2,
@@ -11,6 +12,7 @@ import {
   ShieldCheck,
   AlertTriangle,
   Scale,
+  Map,
   MapPin,
   ArrowRight,
   HelpCircle,
@@ -68,7 +70,7 @@ export const RutaCiudadanaView: React.FC = () => {
 
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <img
-            src={rutaImage}
+            src={RUTA_IMAGE}
             alt="Orientación ciudadana y audiencia de conciliación en equidad"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
@@ -149,18 +151,30 @@ export const RutaCiudadanaView: React.FC = () => {
             <div className="bg-blue-50/70 p-6 rounded-2xl border border-blue-200 space-y-4">
               <h4 className="font-bold text-base text-blue-950 flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-blue-700" />
-                <span>Consulte el Directorio Territorial Oficial</span>
+                <span>Consulte el Mapa Territorial y el Directorio PACE</span>
               </h4>
               <p className="text-xs sm:text-sm text-blue-900 leading-relaxed">
-                Utilice el mapa interactivo y la vista accesible para encontrar horarios, números telefónicos y condiciones de accesibilidad antes de desplazarse.
+                Explore el Mapa Territorial para ubicar Conciliadores en Equidad, Casas de Justicia, PACE, Centros de Convivencia y Sistemas Locales de Justicia, o consulte el directorio accesible de sedes PACE con horarios y contactos.
               </p>
-              <button
-                onClick={() => setActiveTab('pace')}
-                className="px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xs transition-colors"
-              >
-                <span>Abrir mapa y directorio de PACE</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('mapa-territorial')}
+                  className="px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
+                >
+                  <Map className="w-4 h-4" />
+                  <span>Abrir Mapa Territorial</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('pace')}
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-blue-100 text-blue-900 border border-blue-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <MapPin className="w-4 h-4" />
+                  <span>Ver Directorio de PACE</span>
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">

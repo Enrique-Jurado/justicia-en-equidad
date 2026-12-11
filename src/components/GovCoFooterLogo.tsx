@@ -9,6 +9,15 @@ export const GovCoFooterLogo: React.FC<GovCoFooterLogoProps> = ({
   className = '',
   height = 30,
 }) => {
+  const heightClass =
+    height === 22
+      ? 'h-[22px]'
+      : height === 24
+      ? 'h-6'
+      : height === 28
+      ? 'h-7'
+      : 'h-[30px]';
+
   return (
     <a
       href="https://www.gov.co/"
@@ -20,8 +29,7 @@ export const GovCoFooterLogo: React.FC<GovCoFooterLogoProps> = ({
       <img
         src="images/branding/logo-govco-footer.png"
         alt="GOV.CO"
-        style={{ height: height ? `${height}px` : undefined }}
-        className={`inline-block object-contain select-none shrink-0 w-auto ${className}`}
+        className={`inline-block object-contain select-none shrink-0 w-auto ${heightClass} ${className}`}
       />
     </a>
   );

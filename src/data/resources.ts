@@ -41,7 +41,7 @@ export const RESOURCES_DATA: ResourceItem[] = [
     downloadable: true,
     fileUrl: 'documentos/recursos/lineamientos-creacion-plje-2026.pdf',
     aliases: ['Lineamientos PLJE', 'Lineamientos Técnicos', 'Creación PLJE'],
-    legalBasis: 'Artículos 2.2.4.1.1 a 2.2.4.1.18 del Decreto 0042 de 2026',
+    legalBasis: 'Artículos 2.2.4.2.13.1.1 a 2.2.4.2.13.3.3 del Decreto 1069 de 2015, adicionados por el Decreto 0042 de 2026',
     keySections: [
       'Fase I: Diagnóstico territorial participativo y censo de operadores',
       'Fase II: Formulación del expediente técnico y estructura presupuestal',
@@ -67,7 +67,7 @@ export const RESOURCES_DATA: ResourceItem[] = [
     fileUrl: 'documentos/recursos/ley-2220-2022-estatuto-conciliacion.pdf',
     externalUrl: 'https://www.suin-juriscol.gov.co/viewDocument.asp?ruta=Leyes/30044321',
     aliases: ['Estatuto de Conciliación', 'Ley de Conciliación', 'Ley 2220'],
-    legalBasis: 'Congreso de la República de Colombia - Ley Estatutaria 2220 de 2022',
+    legalBasis: 'Congreso de la República de Colombia - Ley Ordinaria 2220 de 2022 (Estatuto de Conciliación)',
     keySections: [
       'Título I: Principios generales y Sistema Nacional de Conciliación',
       'Título II: Conciliación extrajudicial en derecho y en equidad',
@@ -116,7 +116,7 @@ export const RESOURCES_DATA: ResourceItem[] = [
     marker: 'P-MOD-01',
     downloadable: false,
     aliases: ['Acta de conciliación', 'Plantilla de acta', 'Formato acta'],
-    legalBasis: 'Artículo 2.2.4.1.9 del Decreto 0042 de 2026 y Ley 2220 de 2022',
+    legalBasis: 'Ley 2220 de 2022 (artículo 64) y Decreto 1069 de 2015 (artículo 2.2.4.2.11.1.11, modificado por el Decreto 0042 de 2026)',
     keySections: [
       'Encabezado institucional: Municipio, número consecutivo y sede PACE',
       'Identificación completa de partes convocante(s) y convocada(s)',
@@ -164,7 +164,7 @@ export const RESOURCES_DATA: ResourceItem[] = [
     marker: 'P-MOD-03',
     downloadable: false,
     aliases: ['Acto administrativo PLJE', 'Decreto creación PLJE', 'Acuerdo PLJE', 'Minuta creación'],
-    legalBasis: 'Artículos 2.2.4.1.4 y 2.2.4.1.5 del Decreto 0042 de 2026',
+    legalBasis: 'Artículos 2.2.4.2.13.3.1 y 2.2.4.2.13.3.2 del Decreto 1069 de 2015, adicionados por el Decreto 0042 de 2026',
     keySections: [
       'Considerandos constitucionales y legales (Ley 2220 / Decreto 0042)',
       'Artículo 1: Creación y adscripción del Programa Local de Justicia en Equidad',
@@ -236,7 +236,7 @@ export const RESOURCES_DATA: ResourceItem[] = [
     status: 'en-preparacion',
     downloadable: false,
     aliases: ['Checklist PACE', 'Verificación PACE', 'Requisitos PACE', 'Infraestructura PACE'],
-    legalBasis: 'Artículo 2.2.4.1.7 del Decreto 0042 de 2026',
+    legalBasis: 'Artículos 2.2.4.2.13.3.2 (literal q) y 2.2.4.2.13.3.3 del Decreto 1069 de 2015, adicionados por el Decreto 0042 de 2026',
     keySections: [
       '1. Privacidad acústica y visual del recinto de audiencia',
       '2. Accesibilidad física sin barreras (rampas, señalética)',

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import sistemaImage from '../assets/images/ecosistema_red_pnje_1787607859571.jpg';
+
+const SISTEMA_IMAGE = 'images/secciones/ecosistema_red_pnje_1787607859571.jpg';
 import {
   Layers,
   Scale,
@@ -121,7 +122,7 @@ export const SistemaView: React.FC = () => {
 
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <img
-            src={sistemaImage}
+            src={SISTEMA_IMAGE}
             alt="Sede del Sistema Nacional de Justicia en Colombia"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
@@ -211,7 +212,7 @@ export const SistemaView: React.FC = () => {
             <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-900 shrink-0" />
               <span>
-                <strong>Soporte Jurídico:</strong> Artículos 2.2.4.1.1 a 2.2.4.1.18 del Decreto 42 de 2026 y Ley 2220 de 2022.
+                <strong>Soporte Jurídico:</strong> Artículos 2.2.4.2.2.1 a 2.2.4.2.2.4 y 2.2.4.2.13.1.1 a 2.2.4.2.13.3.3 del Decreto 1069 de 2015 (modificados y adicionados por el Decreto 0042 de 2026) y Ley 2220 de 2022.
               </span>
             </div>
           </div>

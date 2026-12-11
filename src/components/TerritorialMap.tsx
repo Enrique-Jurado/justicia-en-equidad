@@ -175,17 +175,17 @@ export const TerritorialMap: React.FC = () => {
     };
 
     if (selectedPace) {
-      document.body.style.overflow = 'hidden';
+      document.body.classList.add('overflow-hidden');
       window.addEventListener('keydown', handleKeyDown);
       setTimeout(() => {
         modalCloseBtnRef.current?.focus();
       }, 50);
     } else {
-      document.body.style.overflow = '';
+      document.body.classList.remove('overflow-hidden');
     }
 
     return () => {
-      document.body.style.overflow = '';
+      document.body.classList.remove('overflow-hidden');
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [selectedPace]);

@@ -1,0 +1,145 @@
+================================================================================
+GUÍA DE ENTREGA Y DESPLIEGUE PARA TI
+Micrositio Institucional de Justicia en Equidad
+Ministerio de Justicia y del Derecho — Dirección de MASC / PNJE
+================================================================================
+
+1. RESUMEN DE ARQUITECTURA
+--------------------------------------------------------------------------------
+- Aplicación web estática compilada con Vite + React + TypeScript + Tailwind CSS.
+- No requiere servidor Node.js en producción, ni base de datos, ni variables de
+  entorno (.env), ni API keys externas.
+- El Mapa Territorial interactivo se sirve de forma autónoma y local dentro de
+  la subcarpeta `geovisor/` (embebido mediante <iframe> desde la vista de Mapa
+  Territorial y accesible también en pantalla completa).
+- Las rutas de recursos son relativas (`base: './'`), por lo que el sitio puede
+  alojarse tanto en la raíz del dominio como en una subruta institucional
+  (por ejemplo: https://www.minjusticia.gov.co/justicia-en-equidad/).
+
+
+2. CARPETA DE PRODUCCIÓN A PUBLICAR
+--------------------------------------------------------------------------------
+La ÚNICA carpeta que debe copiarse al servidor web (IIS, Nginx, Apache, CDN o
+alojamiento estático) es el contenido compilado de:
+
+    dist/
+
+Estructura esperada dentro de `dist/`:
+  - index.html                  (punto de entrada del micrositio, sin scripts ni
+                                 estilos inline)
+  - assets/                     (bundles JS y CSS compilados con hash)
+  - geovisor/                   (mapa interactivo local: index.html, css/, js/,
+                                 data/presencia.json, assets/, vendor/ con
+                                 Leaflet, MarkerCluster y SheetJS locales)
+  - images/                     (branding institucional, contenido y secciones)
+  - documentos/recursos/        (PDFs oficiales descargables)
+  - robots.txt                  (ver sección 6 antes de salir a producción)
+
+Para regenerar `dist/` desde el código fuente (si TI compila en su pipeline):
+  1. Node.js 20 LTS o superior
+  2. npm ci
+  3. npm run validate
+  4. npm run build
+
+
+3. ARCHIVOS Y CARPETAS A EXCLUIR DEL SERVIDOR WEB
+--------------------------------------------------------------------------------
+NO subir al servidor web de producción ninguno de los siguientes elementos del
+repositorio:
+  - .git/ y .github/
+  - src/
+  - public/                     (sus activos ya quedan copiados dentro de dist/)
+  - node_modules/
+  - package.json y package-lock.json
+  - tsconfig.json y vite.config.ts
+  - sync_distributions.ts
+  - LEEME_DESPLIEGUE_TI.txt
+  - Archivos .env* o temporales locales (*.log, *.zip, carpetas de pruebas)
+
+
+4. CABECERAS HTTP DE SEGURIDAD Y CSP RECOMENDADAS
+--------------------------------------------------------------------------------
+El micrositio principal (dist/index.html y vistas React) fue depurado para no
+usar scripts inline ni estilos inline (`style="..."`). Se recomienda configurar
+las siguientes cabeceras en el servidor web o proxy reverso sobre HTTPS:
+
+  Content-Security-Policy:
+    default-src 'self';
+    script-src 'self';
+    style-src 'self';
+    frame-src 'self';
+    connect-src 'self';
+    font-src 'self' data:;
+    img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com;
+    object-src 'none';
+    base-uri 'self';
+    frame-ancestors 'self';
+
+  Permissions-Policy:
+    geolocation=(self)
+
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+Detalle técnico de directivas clave:
+- `script-src 'self'`: todos los scripts del micrositio y del mapa (incluyendo
+  Leaflet, MarkerCluster y SheetJS en `geovisor/vendor/`) se sirven localmente.
+- `style-src 'self'`: el micrositio no contiene estilos inline. Nota para TI: si
+  durante las pruebas del mapa embebido (`/geovisor/`) el navegador reporta
+  atributos de estilo generados dinámicamente por Leaflet para el posicionamiento
+  de pines/paneles, evaluar aplicar `style-src 'self' 'unsafe-inline'` solo en
+  la subruta `/geovisor/` manteniendo `style-src 'self'` estricto en el resto
+  del sitio.
+- `frame-src 'self'`: requerido para renderizar `./geovisor/index.html` dentro
+  de la pestaña Mapa Territorial.
+- `img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com`:
+  corresponde a los dominios exactos de cartografía base configurados en
+  `public/geovisor/js/app.js`:
+    * Mapa claro: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+    * Satelital:  https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}
+    * Etiquetas:  https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}
+- `Permissions-Policy: geolocation=(self)`: habilita la función "Cerca de mí"
+  del mapa interactivo exclusivamente en el mismo origen (requiere HTTPS).
+
+
+5. POLÍTICA DE CACHÉ SUGERIDA
+--------------------------------------------------------------------------------
+- `dist/index.html` y `dist/geovisor/data/presencia.json`:
+  Cache-Control: no-cache (o max-age corto, ej. 300 s) para reflejar
+  actualizaciones de contenido o de sedes territoriales de inmediato.
+- `dist/assets/*` (archivos con hash de compilación):
+  Cache-Control: public, max-age=31536000, immutable.
+
+
+6. RECORDATORIO OBLIGATORIO AL SALIR A PRODUCCIÓN OFICIAL (SEO / BUSCADORES)
+--------------------------------------------------------------------------------
+Actualmente el entorno de pruebas bloquea intencionalmente la indexación en
+motores de búsqueda. ANTES de publicar en producción oficial para la ciudadanía,
+se deben realizar los siguientes dos ajustes y recompilar `dist/`:
+
+  1) En `index.html`, eliminar las tres metaetiquetas de bloqueo:
+       <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+       <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+       <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+
+  2) En `public/robots.txt`, reemplazar:
+       User-agent: *
+       Disallow: /
+     por:
+       User-agent: *
+       Allow: /
+
+  3) Ejecutar `npm run build` y publicar la nueva carpeta `dist/`.
+
+
+7. LISTA RÁPIDA DE VERIFICACIÓN POST-DESPLIEGUE
+--------------------------------------------------------------------------------
+[ ] Carga correcta de la portada y de las 11 secciones sin errores en consola.
+[ ] Controles de accesibilidad en barra superior GOV.CO (tamaño de fuente A /
+    A+ / A++ y Alto contraste) funcionando sobre toda la página.
+[ ] Descarga correcta de los 4 documentos PDF en `documentos/recursos/`.
+[ ] Visualización del Mapa Territorial, carga de tiles (OSM / Esri), filtros,
+    tabla/exportación a Excel y botón "Cerca de mí" sobre HTTPS.
+[ ] Sin violaciones CSP inesperadas en la consola de herramientas de desarrollo.
+================================================================================

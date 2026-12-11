@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { LayeredContent } from '../components/LayeredContent';
-import heroImage from '../assets/images/hero_conciliacion_dialogo_1787178740778.jpg';
+
+const HERO_IMAGE = 'images/secciones/hero_conciliacion_dialogo_1787178740778.jpg';
 import {
   BookOpen,
   CheckCircle2,
@@ -89,7 +90,7 @@ export const ConozcaView: React.FC = () => {
 
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <img
-            src={heroImage}
+            src={HERO_IMAGE}
             alt="Diálogo comunitario y conciliación en equidad"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
@@ -144,7 +145,7 @@ export const ConozcaView: React.FC = () => {
             <ul className="list-disc pl-5 space-y-1">
               <li><strong>Constitución Política de Colombia:</strong> Artículo 116 (administración transitoria de justicia por particulares).</li>
               <li><strong>Ley 2220 de 2022:</strong> Artículos 3 (definición y autocomposición), 4 (principios), 5 (conciliación en equidad), 64 (actas) y 65 (constancias).</li>
-              <li><strong>Decreto 42 de 2026:</strong> Artículos 2.2.4.1.1 y ss. (sustitutivos del Decreto 1069 de 2015 sobre PNJE, PLJE y PACE).</li>
+              <li><strong>Decreto 0042 de 2026:</strong> Sección 13 (artículos 2.2.4.2.13.1.1 a 2.2.4.2.13.3.3), adicionada al Decreto 1069 de 2015 sobre atención en equidad, PNJE, PLJE y PACE.</li>
             </ul>
           </div>
         }

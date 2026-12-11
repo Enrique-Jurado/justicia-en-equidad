@@ -7,6 +7,7 @@ import { ConozcaView } from './views/ConozcaView';
 import { RutaCiudadanaView } from './views/RutaCiudadanaView';
 import { ConciliadoresView } from './views/ConciliadoresView';
 import { PljeView } from './views/PljeView';
+import { MapaTerritorialView } from './views/MapaTerritorialView';
 import { PaceView } from './views/PaceView';
 import { SistemaView } from './views/SistemaView';
 import { RecursosView } from './views/RecursosView';
@@ -14,7 +15,7 @@ import { FaqView } from './views/FaqView';
 import { GlosarioView } from './views/GlosarioView';
 
 const MainContent: React.FC = () => {
-  const { activeTab, direction, highContrast, fontSize } = useTheme();
+  const { activeTab, direction } = useTheme();
 
   const themeClass =
     direction === 'comunitaria'
@@ -23,17 +24,8 @@ const MainContent: React.FC = () => {
       ? 'theme-editorial font-sans bg-[#F8F9FA]'
       : 'theme-institucional font-sans bg-[#F8FAFC]';
 
-  const contrastClass = highContrast ? 'contrast-125 saturate-150' : '';
-
-  const fontClass =
-    fontSize === 'large'
-      ? 'text-[17px]'
-      : fontSize === 'xlarge'
-      ? 'text-[19px]'
-      : 'text-[15px]';
-
   return (
-    <div className={`min-h-screen flex flex-col ${themeClass} ${contrastClass} ${fontClass} text-slate-900 transition-colors duration-200`}>
+    <div className={`app-shell min-h-screen flex flex-col ${themeClass} text-slate-900 transition-colors duration-200`}>
       <Header />
       <main className="flex-1">
         {activeTab === 'home' && <HomeView />}
@@ -41,6 +33,7 @@ const MainContent: React.FC = () => {
         {activeTab === 'ruta-ciudadana' && <RutaCiudadanaView />}
         {activeTab === 'conciliadores' && <ConciliadoresView />}
         {activeTab === 'plje' && <PljeView />}
+        {activeTab === 'mapa-territorial' && <MapaTerritorialView />}
         {activeTab === 'pace' && <PaceView />}
         {activeTab === 'sistema' && <SistemaView />}
         {activeTab === 'recursos' && <RecursosView />}

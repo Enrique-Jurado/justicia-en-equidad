@@ -34,6 +34,17 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeTab]);
 
+  // Apply global accessibility classes on <html> without inline styles (strict CSP safe)
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('a11y-font-large', fontSize === 'large');
+    root.classList.toggle('a11y-font-xlarge', fontSize === 'xlarge');
+    root.classList.toggle('a11y-high-contrast', highContrast);
+    return () => {
+      root.classList.remove('a11y-font-large', 'a11y-font-xlarge', 'a11y-high-contrast');
+    };
+  }, [fontSize, highContrast]);
+
   return (
     <ThemeContext.Provider
       value={{
@@ -53,13 +64,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setSelectedGlossaryTerm,
       }}
     >
-      <div
-        className={`min-h-screen transition-colors duration-200 ${
-          fontSize === 'large' ? 'text-lg' : fontSize === 'xlarge' ? 'text-xl' : 'text-base'
-        } ${highContrast ? 'contrast-more bg-black text-white' : ''}`}
-      >
-        {children}
-      </div>
+      {children}
     </ThemeContext.Provider>
   );
 };

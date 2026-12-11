@@ -1,8 +1,10 @@
 import React from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { TerritorialMap } from '../components/TerritorialMap';
-import paceImage from '../assets/images/pace_casa_justicia_clean_1787610561858.jpg';
+
+const PACE_IMAGE = 'images/secciones/pace_casa_justicia_clean_1787610561858.jpg';
 import {
+  Map,
   MapPin,
   Building,
   ShieldCheck,
@@ -13,10 +15,13 @@ import {
   Sparkles,
   FileText,
   AlertTriangle,
-  Info
+  Info,
+  ArrowRight
 } from 'lucide-react';
 
 export const PaceView: React.FC = () => {
+  const { setActiveTab } = useTheme();
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 font-sans">
       {/* Header Banner with Photography */}
@@ -41,7 +46,7 @@ export const PaceView: React.FC = () => {
 
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <img
-            src={paceImage}
+            src={PACE_IMAGE}
             alt="Punto de Atención PACE y Centro de Convivencia en Colombia"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
@@ -51,6 +56,27 @@ export const PaceView: React.FC = () => {
             Punto de Atención PACE Habilitado
           </div>
         </div>
+      </div>
+
+      {/* Aviso discreto hacia el Mapa Territorial */}
+      <div className="bg-blue-50/70 border border-blue-200/90 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-blue-100 text-[#004899] flex items-center justify-center shrink-0">
+            <Map className="w-4 h-4" aria-hidden="true" />
+          </div>
+          <div className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong className="text-slate-900 font-bold">¿Busca otras presencias territoriales además de los 74 PACE?</strong>{' '}
+            Consulte el <strong>Mapa Territorial</strong> para ubicar Conciliadores en Equidad, Casas de Justicia, Centros de Convivencia y Sistemas Locales de Justicia en todo el país.
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setActiveTab('mapa-territorial')}
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#004899] hover:bg-[#003875] text-white text-xs font-bold shrink-0 shadow-xs transition-colors cursor-pointer"
+        >
+          <span>Ir a Mapa Territorial</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </button>
       </div>
 
       {/* CONDICIONES MÍNIMAS DE UN PACE (ESTÁNDAR DE CALIDAD) */}

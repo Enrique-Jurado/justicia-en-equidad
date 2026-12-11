@@ -6,6 +6,15 @@ interface GovCoLogoProps {
 }
 
 export const GovCoLogo: React.FC<GovCoLogoProps> = ({ className = '', height = 22 }) => {
+  const heightClass =
+    height === 30
+      ? 'h-[30px]'
+      : height === 28
+      ? 'h-7'
+      : height === 24
+      ? 'h-6'
+      : 'h-[22px]';
+
   return (
     <a
       href="https://www.gov.co/"
@@ -17,8 +26,7 @@ export const GovCoLogo: React.FC<GovCoLogoProps> = ({ className = '', height = 2
       <img
         src="images/branding/logo-govco-header.png"
         alt="GOV.CO"
-        style={{ height: height ? `${height}px` : undefined }}
-        className={`inline-block object-contain select-none shrink-0 w-auto ${className}`}
+        className={`inline-block object-contain select-none shrink-0 w-auto ${heightClass} ${className}`}
       />
     </a>
   );

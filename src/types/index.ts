@@ -8,6 +8,7 @@ export type ActiveTab =
   | 'ruta-ciudadana'
   | 'conciliadores'
   | 'plje'
+  | 'mapa-territorial'
   | 'pace'
   | 'sistema'
   | 'recursos'

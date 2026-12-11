@@ -9,6 +9,7 @@ import {
   Sparkles,
   Search,
   Bookmark,
+  Map,
   MapPin,
   HelpCircle,
   BookOpen,
@@ -53,12 +54,12 @@ export const Header: React.FC = () => {
 
   useEffect(() => {
     if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.classList.add('overflow-hidden');
     } else {
-      document.body.style.overflow = '';
+      document.body.classList.remove('overflow-hidden');
     }
     return () => {
-      document.body.style.overflow = '';
+      document.body.classList.remove('overflow-hidden');
     };
   }, [mobileMenuOpen]);
 
@@ -79,16 +80,17 @@ export const Header: React.FC = () => {
     }
   };
 
-  const navLinks: { tab: ActiveTab; label: string; icon: React.ElementType }[] = [
+  const navLinks: { tab: ActiveTab; label: string; icon: React.ElementType; wrapClass?: string }[] = [
     { tab: 'home', label: 'Inicio', icon: Compass },
-    { tab: 'ruta-ciudadana', label: 'Ruta Ciudadana', icon: Sparkles },
+    { tab: 'ruta-ciudadana', label: 'Ruta Ciudadana', icon: Sparkles, wrapClass: 'whitespace-normal max-w-[5.25rem]' },
     { tab: 'conozca', label: '¿Qué es?', icon: BookOpen },
-    { tab: 'conciliadores', label: 'Soy Conciliador(a)', icon: Users },
-    { tab: 'plje', label: 'Implemente un PLJE', icon: Building2 },
-    { tab: 'pace', label: 'Puntos de Atención (PACE)', icon: MapPin },
+    { tab: 'conciliadores', label: 'Soy Conciliador(a)', icon: Users, wrapClass: 'whitespace-normal max-w-[6.25rem]' },
+    { tab: 'plje', label: 'Implemente un PLJE', icon: Building2, wrapClass: 'whitespace-normal max-w-[5.75rem]' },
+    { tab: 'mapa-territorial', label: 'Mapa Territorial', icon: Map, wrapClass: 'whitespace-normal max-w-[5.25rem]' },
+    { tab: 'pace', label: 'Puntos de Atención, PACE', icon: MapPin, wrapClass: 'whitespace-normal max-w-[7rem]' },
     { tab: 'sistema', label: 'Estructura', icon: Layers },
     { tab: 'recursos', label: 'Recursos', icon: Bookmark },
-    { tab: 'faq', label: 'Preguntas Frecuentes', icon: HelpCircle },
+    { tab: 'faq', label: 'Preguntas Frecuentes', icon: HelpCircle, wrapClass: 'whitespace-normal max-w-[5.75rem]' },
     { tab: 'glosario', label: 'Glosario', icon: Scale },
   ];
 
@@ -234,7 +236,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               className="lg:hidden px-3 py-1.5 rounded-lg bg-[#004899] text-white text-xs font-bold flex items-center gap-1.5 hover:bg-[#003875] transition-colors cursor-pointer shadow-xs"
-              aria-label="Ver las 10 secciones del micrositio"
+              aria-label="Ver las 11 secciones del micrositio"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
             >
@@ -279,26 +281,28 @@ export const Header: React.FC = () => {
       </div>
 
       {/* 5. Pestañas de Navegación del Programa Nacional de Justicia en Equidad */}
-      <nav className="hidden lg:block bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-0.5 xl:gap-1 py-1">
+      <nav aria-label="Navegación principal del micrositio" className="hidden lg:block bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 xl:px-8">
+          <div className="flex items-stretch justify-between gap-0.5 xl:gap-1 py-1.5">
             {navLinks.map((link) => {
               const isActive = activeTab === link.tab;
               const Icon = link.icon;
               return (
                 <button
                   key={link.tab}
+                  type="button"
                   onClick={() => setActiveTab(link.tab)}
-                  className={`px-2 xl:px-2.5 py-2 text-[11px] xl:text-xs font-bold rounded-lg transition-all flex items-center gap-1 shrink-0 relative cursor-pointer ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`px-1.5 xl:px-1.5 2xl:px-2 py-1.5 text-[11px] xl:text-xs font-bold leading-tight text-center rounded-lg transition-all flex flex-col xl:flex-row items-center justify-center gap-0.5 xl:gap-1 min-w-0 relative cursor-pointer ${
                     isActive
-                      ? 'text-[#004899] bg-blue-50/80 font-black'
+                      ? 'text-[#004899] bg-blue-50 font-black ring-1 ring-inset ring-blue-200/80'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#004899]' : 'text-slate-400'}`} />
-                  <span className="whitespace-nowrap">{link.label}</span>
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-[#004899]' : 'text-slate-400'}`} aria-hidden="true" />
+                  <span className={`leading-tight text-center ${link.wrapClass ?? 'whitespace-nowrap'}`}>{link.label}</span>
                   {isActive && (
-                    <span className="absolute bottom-0 left-1.5 right-1.5 h-0.5 bg-[#004899] rounded-t-full"></span>
+                    <span className="absolute bottom-0 left-1.5 right-1.5 h-0.5 bg-[#004899] rounded-t-full" aria-hidden="true"></span>
                   )}
                 </button>
               );
@@ -307,7 +311,7 @@ export const Header: React.FC = () => {
         </div>
       </nav>
 
-      {/* 6. Menú Lateral Móvil (Drawer Accesible con las 10 Secciones) */}
+      {/* 6. Menú Lateral Móvil (Drawer Accesible con las 11 Secciones) */}
       {mobileMenuOpen && (
         <div
           id="mobile-navigation-drawer"
@@ -333,7 +337,7 @@ export const Header: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-sm font-black tracking-tight leading-tight">Justicia en Equidad</div>
-                  <div className="text-[11px] text-blue-100 font-medium">10 Secciones del Micrositio</div>
+                  <div className="text-[11px] text-blue-100 font-medium">11 Secciones del Micrositio</div>
                 </div>
               </div>
               <button
@@ -345,7 +349,7 @@ export const Header: React.FC = () => {
               </button>
             </div>
 
-            {/* Contenido con Scroll de las 10 Secciones */}
+            {/* Contenido con Scroll de las 11 Secciones */}
             <div className="flex-1 overflow-y-auto p-3 space-y-1">
               <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">
                 Secciones Disponibles

@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { RESOURCES_DATA } from '../data/resources';
 import { ResourceItem } from '../types';
-import sistemaImage from '../assets/images/recursos_pantalla_interactiva_1787607873159.jpg';
+
+const RECURSOS_IMAGE = 'images/secciones/recursos_pantalla_interactiva_1787607873159.jpg';
 import {
   Bookmark,
   Search,
@@ -60,8 +61,7 @@ export const RecursosView: React.FC = () => {
   // Manage Escape key, body scroll lock and focus when modal opens/closes
   useEffect(() => {
     if (previewResource) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      document.body.classList.add('overflow-hidden');
 
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.key === 'Escape') {
@@ -76,7 +76,7 @@ export const RecursosView: React.FC = () => {
       }, 50);
 
       return () => {
-        document.body.style.overflow = originalOverflow;
+        document.body.classList.remove('overflow-hidden');
         window.removeEventListener('keydown', handleKeyDown);
         if (lastFocusedTriggerRef.current) {
           lastFocusedTriggerRef.current.focus();
@@ -179,7 +179,7 @@ export const RecursosView: React.FC = () => {
 
         <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-full">
           <img
-            src={sistemaImage}
+            src={RECURSOS_IMAGE}
             alt="Biblioteca de recursos institucionales y jurídicos en Colombia"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
