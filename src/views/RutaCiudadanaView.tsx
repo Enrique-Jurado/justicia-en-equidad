@@ -228,7 +228,7 @@ export const RutaCiudadanaView: React.FC = () => {
               <span className="text-xs uppercase font-bold text-blue-700 tracking-wider">Paso 2 de 6</span>
               <h3 className="text-2xl font-black text-slate-900 mt-1">Encuentre un lugar de atención en su territorio</h3>
               <p className="text-sm text-slate-600 mt-1">
-                Puede acudir a un <strong>Punto de Atención de Conciliación en Equidad (PACE)</strong>, una <strong>Casa de Justicia</strong> o un <strong>Centro de Convivencia Ciudadana</strong>.
+                Puede acudir a un <strong>Punto de Atención de la Conciliación en Equidad (PACE)</strong>, una <strong>Casa de Justicia</strong>, un <strong>Centro de Convivencia Ciudadana</strong> o un <strong>Sistema Local de Justicia</strong> en su municipio.
               </p>
             </div>
 
@@ -238,7 +238,7 @@ export const RutaCiudadanaView: React.FC = () => {
                 <span>Consulte el Mapa Territorial y el Directorio PACE</span>
               </h4>
               <p className="text-xs sm:text-sm text-blue-900 leading-relaxed">
-                Explore el Mapa Territorial para ubicar Conciliadores en Equidad, Casas de Justicia, PACE, Centros de Convivencia y Sistemas Locales de Justicia, o consulte el directorio accesible de sedes PACE con horarios y contactos.
+                Explore el Mapa Territorial para ubicar Casas de Justicia, PACE, Centros de Convivencia y Sistemas Locales de Justicia con sus horarios y contactos, o consulte el listado detallado en el Directorio PACE.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <button
