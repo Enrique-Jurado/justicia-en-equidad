@@ -16,19 +16,15 @@ import {
 } from 'lucide-react';
 
 export const PljeInteractiveChecklist: React.FC = () => {
-  // Initialize with some tasks checked in stage 1 by default
-  const [checkedTasks, setCheckedTasks] = useState<Record<string, boolean>>({
-    '1-0': true,
-    '1-1': true,
-    '1-2': true,
-  });
+  // Start at 0% progress with all tasks unchecked by default
+  const [checkedTasks, setCheckedTasks] = useState<Record<string, boolean>>({});
 
   const [expandedSteps, setExpandedSteps] = useState<Record<number, boolean>>({
     1: true,
     2: true,
   });
 
-  const [territoryName, setTerritoryName] = useState<string>('Municipio Ejemplo');
+  const [territoryName, setTerritoryName] = useState<string>('');
 
   // Total count of all tasks across all 10 steps
   const totalTasksCount = useMemo(() => {
@@ -156,6 +152,9 @@ export const PljeInteractiveChecklist: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Basada en los lineamientos del Decreto 42 de 2026 y la Ley 2220 de 2022 para alcaldías y gobernaciones.
           </p>
+          <p className="text-xs text-blue-900 bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 mt-3 max-w-2xl leading-relaxed">
+            <strong>¿Cómo usarla?</strong> Escriba el nombre de su municipio o entidad, despliegue cada etapa y marque las tareas completadas para hacer seguimiento a su avance.
+          </p>
         </div>
 
         {/* Real-time Progress Widget */}
@@ -189,7 +188,7 @@ export const PljeInteractiveChecklist: React.FC = () => {
             value={territoryName}
             onChange={(e) => setTerritoryName(e.target.value)}
             className="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:border-blue-900 w-full sm:w-64 text-xs sm:text-sm"
-            placeholder="Nombre de su municipio o distrito"
+            placeholder="Ej. Nombre de su municipio o entidad"
           />
         </div>
 

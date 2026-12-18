@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 
 export const SistemaView: React.FC = () => {
-  const [selectedNode, setSelectedNode] = useState<string>('pnje');
+  const [selectedNode, setSelectedNode] = useState<string>('snc');
 
   const nodes = [
     {
@@ -95,7 +95,7 @@ export const SistemaView: React.FC = () => {
     },
   ];
 
-  const active = nodes.find((n) => n.id === selectedNode) || nodes[2];
+  const active = nodes.find((n) => n.id === selectedNode) || nodes[0];
   const ActiveIcon = active.icon;
 
   return (

@@ -82,8 +82,8 @@ export const Header: React.FC = () => {
 
   const navLinks: { tab: ActiveTab; label: string; icon: React.ElementType; wrapClass?: string }[] = [
     { tab: 'home', label: 'Inicio', icon: Compass },
-    { tab: 'ruta-ciudadana', label: 'Ruta Ciudadana', icon: Sparkles, wrapClass: 'whitespace-normal max-w-[5.25rem]' },
     { tab: 'conozca', label: '¿Qué es?', icon: BookOpen },
+    { tab: 'ruta-ciudadana', label: 'Ruta Ciudadana', icon: Sparkles, wrapClass: 'whitespace-normal max-w-[5.25rem]' },
     { tab: 'conciliadores', label: 'Soy Conciliador(a)', icon: Users, wrapClass: 'whitespace-normal max-w-[6.25rem]' },
     { tab: 'plje', label: 'Implemente un PLJE', icon: Building2, wrapClass: 'whitespace-normal max-w-[5.75rem]' },
     { tab: 'mapa-territorial', label: 'Mapa Territorial', icon: Map, wrapClass: 'whitespace-normal max-w-[5.25rem]' },

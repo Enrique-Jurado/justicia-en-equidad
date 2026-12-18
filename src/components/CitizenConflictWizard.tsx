@@ -2,18 +2,48 @@ import React, { useState } from 'react';
 import { HelpCircle, CheckCircle, AlertTriangle, ArrowRight, RotateCcw, Map, MapPin, PhoneCall, ShieldAlert, Sparkles, Building2 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
-export const CitizenConflictWizard: React.FC = () => {
+export type CitizenWizardOutcome = 'red' | 'yellow' | 'green' | 'blue';
+
+interface CitizenConflictWizardProps {
+  embeddedInRuta?: boolean;
+  onGoToStep?: (step: number) => void;
+  onOutcomeChange?: (outcome: CitizenWizardOutcome | null) => void;
+}
+
+export const CitizenConflictWizard: React.FC<CitizenConflictWizardProps> = ({
+  embeddedInRuta = false,
+  onOutcomeChange,
+}) => {
   const { setActiveTab } = useTheme();
   const [conflictType, setConflictType] = useState<string>('');
   const [canTalk, setCanTalk] = useState<string>('');
   const [urgencyRisk, setUrgencyRisk] = useState<string>('');
   const [submitted, setSubmitted] = useState<boolean>(false);
 
+  const resolveOutcome = (type: string, talk: string, risk: string): CitizenWizardOutcome => {
+    if (risk === 'si') return 'red';
+    if (risk === 'no' && (type === 'violencia_agresion' || type === 'delito_orientacion')) return 'yellow';
+    if (
+      (type === 'vecinos' || type === 'deudas' || type === 'arriendo' || type === 'compromisos') &&
+      talk === 'si' &&
+      risk === 'no'
+    ) {
+      return 'green';
+    }
+    return 'blue';
+  };
+
+  const handleSubmit = () => {
+    setSubmitted(true);
+    onOutcomeChange?.(resolveOutcome(conflictType, canTalk, urgencyRisk));
+  };
+
   const handleReset = () => {
     setConflictType('');
     setCanTalk('');
     setUrgencyRisk('');
     setSubmitted(false);
+    onOutcomeChange?.(null);
   };
 
   // Determine outcome
@@ -147,8 +177,8 @@ export const CitizenConflictWizard: React.FC = () => {
             <button
               type="button"
               disabled={!conflictType || !canTalk || !urgencyRisk}
-              onClick={() => setSubmitted(true)}
-              className="px-6 py-3 rounded-xl bg-[#004899] hover:bg-[#003875] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base flex items-center gap-2 shadow-sm transition-all"
+              onClick={handleSubmit}
+              className="px-6 py-3 rounded-xl bg-[#004899] hover:bg-[#003875] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base flex items-center gap-2 shadow-sm transition-all cursor-pointer"
             >
               <span>Ver recomendación orientadora</span>
               <ArrowRight className="w-4 h-4" />
@@ -240,21 +270,35 @@ export const CitizenConflictWizard: React.FC = () => {
                   El acuerdo final presta mérito ejecutivo y hace tránsito a cosa juzgada.
                 </div>
               </div>
+              <div className="bg-white p-4 rounded-lg border border-emerald-200 border-l-4 border-l-emerald-600 text-xs sm:text-sm mb-4">
+                <p className="font-bold text-emerald-900 flex items-center gap-2 mb-1">
+                  <MapPin className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
+                  <span>¿A dónde puede acudir?</span>
+                </p>
+                <p className="text-slate-700 leading-relaxed">
+                  Puede acudir a un Punto de Atención de la Conciliación en Equidad (PACE), una Casa de Justicia, un Centro de Convivencia Ciudadana o un Sistema Local de Justicia en su municipio.
+                </p>
+              </div>
+              <p className="text-xs text-emerald-900/90 mb-3 leading-relaxed">
+                Use el <strong>Mapa Territorial</strong> para ubicar las sedes y consultar sus horarios y contactos, o el <strong>Directorio PACE</strong> para ver el listado detallado de puntos PACE.
+              </p>
               <div className="flex items-center gap-3 flex-wrap">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('ruta-ciudadana')}
-                  className="px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <span>Iniciar Ruta Ciudadana paso a paso</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                {!embeddedInRuta && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('ruta-ciudadana')}
+                    className="px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>Iniciar Ruta Ciudadana paso a paso</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setActiveTab('mapa-territorial')}
                   className="px-4 py-2.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 hover:bg-emerald-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <Map className="w-4 h-4" />
+                  <Map className="w-4 h-4" aria-hidden="true" />
                   <span>Explorar Mapa Territorial</span>
                 </button>
                 <button
@@ -262,7 +306,7 @@ export const CitizenConflictWizard: React.FC = () => {
                   onClick={() => setActiveTab('pace')}
                   className="px-4 py-2.5 rounded-lg bg-white border border-emerald-200 text-emerald-800 hover:bg-emerald-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <MapPin className="w-4 h-4" />
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
                   <span>Directorio PACE</span>
                 </button>
               </div>
@@ -277,21 +321,34 @@ export const CitizenConflictWizard: React.FC = () => {
               <p className="text-sm leading-relaxed mb-4">
                 Con base en las respuestas suministradas, el caso podría requerir una valoración individual por parte de un conciliador en equidad o de un Punto de Atención para determinar la ruta más adecuada.
               </p>
+              <div className="bg-white p-4 rounded-lg border border-blue-200 border-l-4 border-l-[#004899] text-xs sm:text-sm mb-4">
+                <p className="font-bold text-blue-900 flex items-center gap-2 mb-1">
+                  <MapPin className="w-4 h-4 text-[#004899] shrink-0" aria-hidden="true" />
+                  <span>¿A dónde puede acudir?</span>
+                </p>
+                <p className="text-slate-700 leading-relaxed">
+                  Puede acudir a un Punto de Atención de la Conciliación en Equidad (PACE), una Casa de Justicia, un Centro de Convivencia Ciudadana o un Sistema Local de Justicia en su municipio.
+                </p>
+              </div>
+              <p className="text-xs text-blue-900/90 mb-3 leading-relaxed">
+                Use el <strong>Mapa Territorial</strong> para ubicar las sedes y consultar sus horarios y contactos, o el <strong>Directorio PACE</strong> para ver el listado detallado de puntos PACE.
+              </p>
               <div className="flex items-center gap-3 flex-wrap">
                 <button
                   type="button"
-                  onClick={() => setActiveTab('pace')}
-                  className="px-5 py-2.5 rounded-lg bg-[#004899] hover:bg-[#003875] text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors"
+                  onClick={() => setActiveTab('mapa-territorial')}
+                  className="px-4 py-2.5 rounded-lg bg-white border border-blue-300 text-[#004899] hover:bg-blue-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <MapPin className="w-4 h-4" />
-                  <span>Consultar puntos de atención cercanos</span>
+                  <Map className="w-4 h-4" aria-hidden="true" />
+                  <span>Explorar Mapa Territorial</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('ruta-ciudadana')}
-                  className="px-4 py-2.5 rounded-lg bg-white border border-blue-300 text-[#004899] hover:bg-blue-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors"
+                  onClick={() => setActiveTab('pace')}
+                  className="px-4 py-2.5 rounded-lg bg-white border border-blue-200 text-blue-900 hover:bg-blue-100 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <span>Ver qué información preparar</span>
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
+                  <span>Directorio PACE</span>
                 </button>
               </div>
             </div>

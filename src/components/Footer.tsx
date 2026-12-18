@@ -41,18 +41,18 @@ export const Footer: React.FC = () => {
               <ul className="space-y-2 text-xs text-blue-100/90">
                 <li>
                   <button
-                    onClick={() => { setActiveTab('ruta-ciudadana'); scrollToTop(); }}
-                    className="hover:text-white hover:underline text-left cursor-pointer"
-                  >
-                    → Ruta Ciudadana (Resolver un conflicto)
-                  </button>
-                </li>
-                <li>
-                  <button
                     onClick={() => { setActiveTab('conozca'); scrollToTop(); }}
                     className="hover:text-white hover:underline text-left cursor-pointer"
                   >
                     → ¿Qué es la Conciliación en Equidad?
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => { setActiveTab('ruta-ciudadana'); scrollToTop(); }}
+                    className="hover:text-white hover:underline text-left cursor-pointer"
+                  >
+                    → Ruta Ciudadana (Resolver un conflicto)
                   </button>
                 </li>
                 <li>

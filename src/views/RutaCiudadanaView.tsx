@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import { CitizenConflictWizard } from '../components/CitizenConflictWizard';
+import { CitizenConflictWizard, CitizenWizardOutcome } from '../components/CitizenConflictWizard';
 
 const RUTA_IMAGE = 'images/secciones/ruta_ciudadana_audiencia_1787180269105.jpg';
 import {
@@ -25,26 +25,37 @@ import {
 export const RutaCiudadanaView: React.FC = () => {
   const { setActiveTab } = useTheme();
   const [activeStep, setActiveStep] = useState<number>(1);
+  const [wizardOutcome, setWizardOutcome] = useState<CitizenWizardOutcome | null>(null);
   const [checkedPrep, setCheckedPrep] = useState<{ [key: string]: boolean }>({
-    id: true,
-    relato: true,
+    id: false,
+    relato: false,
     datos: false,
     documentos: false,
     propuestas: false,
   });
+
+  const handleSelectStep = (step: number) => {
+    if (step !== 1) {
+      setWizardOutcome(null);
+    }
+    setActiveStep(step);
+  };
 
   const toggleCheck = (k: string) => {
     setCheckedPrep({ ...checkedPrep, [k]: !checkedPrep[k] });
   };
 
   const steps = [
-    { num: 1, title: '1. Revise su situación', tag: 'Autodiagnóstico' },
-    { num: 2, title: '2. Ubique un punto PACE', tag: 'Encuentre atención' },
-    { num: 3, title: '3. Presente la solicitud', tag: 'Verbal o escrita' },
-    { num: 4, title: '4. Prepárese', tag: 'Lista de verificación' },
-    { num: 5, title: '5. La Audiencia', tag: '5 momentos de diálogo' },
-    { num: 6, title: '6. Resultados & Acta', tag: 'Efectos legales' },
+    { num: 1, title: 'Revise su situación', tag: 'Autodiagnóstico' },
+    { num: 2, title: 'Ubique dónde acudir', tag: 'Encuentre atención' },
+    { num: 3, title: 'Presente la solicitud', tag: 'Verbal o escrita' },
+    { num: 4, title: 'Prepárese', tag: 'Lista de verificación' },
+    { num: 5, title: 'La Audiencia', tag: '5 momentos de diálogo' },
+    { num: 6, title: 'Resultados y Acta', tag: 'Efectos legales' },
   ];
+
+  const currentStepInfo = steps.find((s) => s.num === activeStep) ?? steps[0];
+  const isAlternateRouteOutcome = wizardOutcome === 'red' || wizardOutcome === 'yellow';
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12 font-sans">
@@ -83,32 +94,85 @@ export const RutaCiudadanaView: React.FC = () => {
       </div>
 
       {/* Interactive Step Navigator Bar */}
-      <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs">
+      <div className="space-y-2.5">
+        <p className="text-xs sm:text-sm text-slate-600 font-medium px-1">
+          Recorra estos 6 pasos en orden para saber si su caso aplica, qué preparar y cómo funciona la audiencia.
+        </p>
+        <nav
+          aria-label="Pasos de la Ruta Ciudadana"
+          className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3"
+        >
+        {/* Indicador visible de secuencia y progreso (optimizado para móvil 360px-480px y escritorio) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+          <div className="flex items-center flex-wrap gap-2 min-w-0">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-blue-900 text-white text-[11px] font-bold tracking-wide shrink-0">
+              Paso {activeStep} de {steps.length}
+            </span>
+            <span className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+              {currentStepInfo.title}
+            </span>
+            <span className="text-[11px] text-slate-500 hidden sm:inline">
+              • {currentStepInfo.tag}
+            </span>
+          </div>
+          <div className="grid grid-cols-6 gap-1.5 w-full sm:w-44 shrink-0" aria-hidden="true">
+            {steps.map((s) => (
+              <span
+                key={s.num}
+                className={`h-1.5 rounded-full transition-colors ${
+                  s.num <= activeStep ? 'bg-blue-900' : 'bg-slate-200'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           {steps.map((s) => {
             const isSelected = activeStep === s.num;
+            const isCompleted = s.num < activeStep;
             return (
               <button
                 key={s.num}
-                onClick={() => setActiveStep(s.num)}
-                className={`p-3 rounded-xl text-left transition-all border ${
+                type="button"
+                onClick={() => handleSelectStep(s.num)}
+                aria-current={isSelected ? 'step' : undefined}
+                className={`p-2.5 sm:p-3 rounded-xl text-left transition-all border cursor-pointer flex flex-col justify-between gap-1 min-w-0 ${
                   isSelected
-                    ? 'bg-blue-900 text-white border-blue-900 shadow-sm font-bold'
+                    ? 'bg-blue-900 text-white border-blue-900 shadow-sm ring-2 ring-blue-900/20'
+                    : isCompleted
+                    ? 'bg-blue-50/70 text-blue-950 border-blue-200 hover:bg-blue-100/70'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                 }`}
               >
-                <div
-                  className={`text-[11px] font-semibold tracking-normal mb-0.5 transition-colors ${
-                    isSelected ? 'text-blue-200' : 'text-slate-500'
-                  }`}
-                >
-                  {s.tag}
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span
+                    className={`w-5 h-5 rounded-full text-[11px] font-black flex items-center justify-center shrink-0 ${
+                      isSelected
+                        ? 'bg-amber-400 text-slate-950'
+                        : isCompleted
+                        ? 'bg-blue-800 text-white'
+                        : 'bg-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {s.num}
+                  </span>
+                  <span
+                    className={`text-[10px] sm:text-[11px] font-semibold leading-tight break-words ${
+                      isSelected ? 'text-blue-200' : isCompleted ? 'text-blue-700' : 'text-slate-500'
+                    }`}
+                  >
+                    {s.tag}
+                  </span>
                 </div>
-                <div className="text-xs sm:text-sm font-bold truncate">{s.title}</div>
+                <div className="text-xs font-bold leading-snug whitespace-normal break-words">
+                  {s.title}
+                </div>
               </button>
             );
           })}
         </div>
+      </nav>
       </div>
 
       {/* STEP CONTENT CONTAINER */}
@@ -124,16 +188,36 @@ export const RutaCiudadanaView: React.FC = () => {
               </p>
             </div>
 
-            <CitizenConflictWizard />
+            <CitizenConflictWizard
+              embeddedInRuta={true}
+              onGoToStep={handleSelectStep}
+              onOutcomeChange={setWizardOutcome}
+            />
 
-            <div className="pt-4 flex justify-end">
-              <button
-                onClick={() => setActiveStep(2)}
-                className="px-6 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm flex items-center gap-2"
-              >
-                <span>Paso 2: Ubicar Punto de Atención →</span>
-              </button>
-            </div>
+            {isAlternateRouteOutcome ? (
+              <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span className="text-xs text-slate-500">
+                  Priorice la atención inmediata o la entidad competente recomendada arriba.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleSelectStep(2)}
+                  className="text-xs font-semibold text-slate-500 hover:text-blue-900 hover:underline self-end sm:self-auto transition-colors cursor-pointer"
+                >
+                  Continuar viendo la ruta (opcional) →
+                </button>
+              </div>
+            ) : (
+              <div className="pt-4 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => handleSelectStep(2)}
+                  className="px-6 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
+                >
+                  <span>Paso 2: Ubicar Punto de Atención →</span>
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -258,7 +342,7 @@ export const RutaCiudadanaView: React.FC = () => {
                 onClick={() => setActiveStep(2)}
                 className="text-xs font-bold text-slate-500 hover:text-slate-800"
               >
-                ← Paso 2: Puntos PACE
+                ← Paso 2: Ubique dónde acudir
               </button>
               <button
                 onClick={() => setActiveStep(4)}

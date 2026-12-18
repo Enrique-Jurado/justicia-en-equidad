@@ -19,7 +19,7 @@ import {
 
 export const PljeView: React.FC = () => {
   const { setActiveTab } = useTheme();
-  const [selectedScenario, setSelectedScenario] = useState<number>(3);
+  const [selectedScenario, setSelectedScenario] = useState<number>(1);
 
   const scenarios = [
     {

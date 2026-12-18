@@ -100,7 +100,7 @@ export const MapaTerritorialView: React.FC = () => {
           <div className="flex items-start sm:items-center gap-2 text-xs text-slate-600">
             <Info className="w-4 h-4 text-[#004899] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
             <span>
-              Use los filtros para consultar por departamento, municipio o presencia territorial. Para una mejor visualización, use la opción Abrir mapa en pantalla completa.
+              Use los filtros por departamento o municipio, o toque el botón <strong className="text-slate-900">Cerca de mí</strong> dentro del mapa para ubicar el punto más cercano a su ubicación. Para mejor visualización en celular, use <strong className="text-slate-900">Abrir mapa en pantalla completa</strong>.
             </span>
           </div>
 
